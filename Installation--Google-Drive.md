@@ -316,14 +316,14 @@ default_perm_file_editable=nnn	Default mode for editable files (see above).
 Example:
 
 allow_other,default_permissions,default_perm_folder=770,default_perm_file_noneditable=440,default_perm_file_editable=660
-Extended Attributes
+#Extended Attributes
 Extended attributes allow access to arbitrary, filesystem-specific data. You may access any of the properties that Google Drive provides for a given entry, plus a handful of extra ones.
 
 Listing attributes:
 
 $ getfattr American-Pika-with-Food.jpg
 
-# file: American-Pika-with-Food.jpg
+
 
 user.extra.download_types
 
