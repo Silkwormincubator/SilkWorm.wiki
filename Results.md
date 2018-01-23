@@ -12,12 +12,12 @@ In this section this include some records of the monitoring system
 
 Temperature
 
-
+![Temperature](SilkWorm/Graphics/temp_2017_12_15.png)
 
 Humidity
 
-![](https://drive.google.com/drive/folders/1NuLeTVR1dyY2jUj7lv3f6tW2b5SNuKD0)
+![Humidity](SilkWorm/Graphics/hum_2017_12_15.png)
 
 Lux
 
-![](https://drive.google.com/drive/folders/1NuLeTVR1dyY2jUj7lv3f6tW2b5SNuKD0)
+![Lux](SilkWorm/Graphics/lux_2017_12_15.png)
