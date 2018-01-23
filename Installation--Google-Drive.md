@@ -19,6 +19,7 @@ $ sudo python setup.py install
 $ sudo python setup.py install_egg_info
 
 Installation
+
 In order to install his, we're going to use PIP (to access PyPI). Under Ubuntu, this is done via:
 
 $ sudo apt-get install python-pip
@@ -97,6 +98,7 @@ By default, FUSE uses a very conservative block-size. On systems that support it
 To use this, pass "big_writes" in the "-o" option-string:
 
 $ sudo gdfs -o big_writes /home/user/.gdfs/creds /mnt/gdrivefs
+
 Vagrant
 
 A Vagrantfile has been made available in the event that you would like to mount your account from a system that isn't FUSE compatible (like a Mac) or you are having issues installing GDriveFS somewhere else and would like to debug.
@@ -104,6 +106,7 @@ A Vagrantfile has been made available in the event that you would like to mount 
 To install Vagrant:
 
 $ sudo apt-get install vagrant
+
 To start and provision the instance:
 
 $ cd gdrivefs/vagrant
@@ -118,14 +121,17 @@ Bringing machine 'default' up with 'virtualbox' provider...
 ==> default: Clearing any previously set forwarded ports...
 ==> default: Clearing any previously set network interfaces...
 ==> default: Preparing network interfaces based on configuration...
-    default: Adapter 1: nat
+==> default: Adapter 1: nat
 ==> default: Forwarding ports...
 
 ...
 
 ==> default: Using /usr/lib/python2.7/dist-packages
 ==> default: Finished processing dependencies for gdrivefs==0.13.14
-==> default: To authorize FUSE to use your Google Drive account, visit the following URL to produce an authorization code:
+==> default: To authorize FUSE to use your Google Drive account, visit the following URL to produce an 
+
+authorization code:
+
 ==> default:
 ==> default: https://accounts.google.com/o/oauth2/auth?scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdrive+https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fdrive.file&redirect_uri=urn%3Aietf%3Awg%3Aoauth%3A2.0%3Aoob&response_type=code&client_id=1056816309698.apps.googleusercontent.com&access_type=offline
 ==> default:
@@ -176,6 +182,7 @@ max_readahead=0x00020000
    INIT: 7.19
    flags=0x00000011
 
+
 Troubleshooting Steps
 
 If your setuptools package is too old, you might see the following [annoying] error:
@@ -214,6 +221,8 @@ drwxrwxrwx 2 root root    4096 Dec  1 19:21 testdir_1421#
 -rw-rw-rw- 1 root root       0 Dec  3 00:38 testfile_1937
 -rw-rw-rw- 1 root root       0 Dec  2 23:13 testfile_hidden_1812
 -rw-rw-rw- 1 root root    1000 Oct  4 02:13 Untitled document#
+
+
 Notice the following features:
 
 Manages duplicates by appending index numbers (e.g. "<filename> (2)").
@@ -229,8 +238,11 @@ To get around this, a read of these types of files will only return exactly 1000
 
 This example also shows how we've specified a mime-type in order to get a PDF version of a Google Document file:
 
+
 $ cp Copy\ of\ Dear\ Biola.docx#application+pdf /target
+
 $ cat /tmp/Copy\ of\ Dear\ Biola.docx#application+pdf
+
 Something like the following will be displayed:
 
 {"ImageMediaMetadata": null,
@@ -251,37 +263,56 @@ Something like the following will be displayed:
                  "application/vnd.oasis.opendocument.text",
                  "application/rtf", "text/plain"],
  "FinalMimeType": "application/pdf"}
+
 From this, you can tell that the file was originally a Google Documents mimetype, and now its a PDF mime-type. You can also see various flags, as well as the location that the actual, requested file was stored to.
 
+
 Cache/Change Management
+
+
 A cache of both the file/folder entries is maintained, as well as a knowledge of file/folder relationships. However, updates are performed every few seconds using GD's "change" functionality.
 
 Permissions
+
 The default UID/GID of files is that of the current user. The default permissions (modes) are the following:
 
 Entry Type	Perm
 Folder	777
 Editable file	666
 Non-editable file	444
+
 Whether or not a file is "editable" is [obviously] an attribute reported by Google Drive.
 
 These settings can be overridden via the "-o" comma-separated set of command-line options. See below.
 
 Permission-Related Options
+
 Related Standard FUSE
+
 These options change the behavior at the FUSE level (above GDFS). See "man mount.fuse" for all options.
 
 Option	Description
+
 umask=M	Prescribe the umask value for -all- entries.
+
 uid=N	Change the default UID.
+
 gid=N	Change the default GID.
+
 allow_other	Allow other users access.
+
 default_permissions	Enforce the permission modes (off, by default)
+
 GDFS-Specific
+
 Option	Description
+
 default_perm_folder=nnn	Default mode for folders.
+
 default_perm_file_noneditable=nnn	Default mode for non-editable files.
+
 default_perm_file_editable=nnn	Default mode for editable files (see above).
+
 Example:
 
 allow_other,default_permissions,default_perm_folder=770,default_perm_file_noneditable=440,default_perm_file_editable=660
@@ -293,40 +324,76 @@ Listing attributes:
 $ getfattr American-Pika-with-Food.jpg
 
 # file: American-Pika-with-Food.jpg
+
 user.extra.download_types
+
 user.extra.is_directory
+
 user.extra.is_visible
+
 user.extra.parents
+
 user.original.alternateLink
+
+
 user.original.createdDate
+
 user.original.downloadUrl
+
 user.original.editable
+
 user.original.etag
+
 user.original.fileExtension
+
 user.original.fileSize
+
 user.original.iconLink
+
 user.original.id
+
 user.original.imageMediaMetadata
+
 user.original.kind
+
 user.original.labels
+
 user.original.lastModifyingUser
+
 user.original.lastModifyingUserName
+
 user.original.md5Checksum
+
 user.original.mimeType
+
 user.original.modifiedByMeDate
+
 user.original.modifiedDate
+
 user.original.originalFilename
+
 user.original.ownerNames
+
 user.original.owners
+
 user.original.parents
+
 user.original.quotaBytesUsed
+
 user.original.selfLink
+
 user.original.shared
+
 user.original.thumbnailLink
+
 user.original.title
+
 user.original.userPermission
+
 user.original.webContentLink
+
 user.original.writersCanShare
+
 Getting specific attribute:
 
 $ getfattr --only-values -n user.original.id American-Pika-with-Food.jpg
