@@ -12,7 +12,7 @@ In this section this include some records of the monitoring system
 
 Temperature
 
-![](https://drive.google.com/drive/folders/1NuLeTVR1dyY2jUj7lv3f6tW2b5SNuKD0)
+
 
 Humidity
 
